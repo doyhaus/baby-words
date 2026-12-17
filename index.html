@@ -43,8 +43,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .demo button{text-decoration:underline;font-size:14px;margin-left:6px;min-height:32px}
 .top{display:flex;align-items:center;gap:10px;padding-top:16px}
 .logo{flex:1;font-family:"DM Serif Display",serif;font-style:italic;font-size:30px;line-height:1;color:var(--hot);-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--blue)}
-.logo small a{color:var(--hot);text-decoration:none;border-bottom:1.5px solid currentColor;padding:2px 0;white-space:nowrap;display:table;margin-top:4px}
-.logo small{display:block;font-family:Jua,sans-serif;font-style:normal;font-size:13px;color:var(--sub);-webkit-text-stroke:0;text-shadow:none;margin-top:4px}
+.logo small a{color:var(--hot);text-decoration:none;border-bottom:1.5px solid currentColor;padding:2px 0}
+.logo small .dot2{margin:0 6px}
+.logo small{display:block;font-family:Jua,sans-serif;font-style:normal;font-size:13px;color:var(--sub);-webkit-text-stroke:0;text-shadow:none;margin-top:9px;white-space:nowrap}
 .pill{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--win);border:2px solid var(--ink);white-space:nowrap}
 .pill.ok::before{content:"♥ ";color:var(--hot)}
 .pill.warn{background:var(--butter)}
@@ -87,7 +88,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <div id="demoBar" class="demo" hidden>예시 데이터로 둘러보는 중이에요. 여기서 쓴 건 저장되지 않아요.<button data-act="exitDemo">예시 끝내기</button></div>
 <header class="wrap">
   <div class="top">
-    <div class="logo">baby words<small>아기 말 기록장<a href="https://www.instagram.com/doy.mom/" target="_blank" rel="noopener">by @doy.mom</a></small></div>
+    <div class="logo">baby words<small>아기 말 기록장<span class="dot2" aria-hidden="true">·</span><a href="https://www.instagram.com/doy.mom/" target="_blank" rel="noopener">by @doy.mom</a></small></div>
     <span id="sync" class="pill">불러오는 중</span>
     <button class="icon" data-act="menu" aria-label="백업과 설정">⋯</button>
   </div>
@@ -251,7 +252,7 @@ function put(it){
   items.set(it.id,it);cache();render();
   idbPut(it).then(ok=>{if(!ok&&!lsOk){setSync('fail');toast('저장에 실패했어요. 지금 바로 백업해 주세요.')}});
 }
-function setSync(s){sync=s;const el=$('#sync');const map={loading:['불러오는 중',''],ok:['이 기기에 저장됨','ok'],weak:['저장 불안정','warn'],fail:['저장 안 됨','warn']};
+function setSync(s){sync=s;const el=$('#sync');const map={loading:['불러오는 중',''],ok:['저장됨','ok'],weak:['저장 불안정','warn'],fail:['저장 안 됨','warn']};
   const [t,c]=demo?['예시 모드','warn']:map[s];el.textContent=t;el.className='pill '+c}
 async function connect(){
   idb=await openDB();
