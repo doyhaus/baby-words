@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=DM+Serif+Display:ital@0;1&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f6f1fb,#1c1630);--grid:light-dark(#e9def6,#2a2244);--win:light-dark(#ffffff,#271f3d);--ink:light-dark(#2b2340,#f5ecff);--sub:light-dark(#7a6c92,#b9aad6);--pink:light-dark(#ffc6df,#6b2f55);--pink2:light-dark(#ffe3ef,#3e2443);--hot:light-dark(#ff4fa3,#ff79bd);--blue:light-dark(#c4d8f7,#2f4673);--blue2:light-dark(#e6effc,#252f4d);--lav:light-dark(#d9c9f7,#4a3a78);--butter:light-dark(#fff1a8,#5a4f1f);--onHot:#ffffff}
+:root{color-scheme:light dark;--bg:light-dark(#f6f1fb,#1c1630);--grid:light-dark(#e9def6,#2a2244);--win:light-dark(#ffffff,#271f3d);--ink:light-dark(#2b2340,#f5ecff);--sub:light-dark(#7a6c92,#b9aad6);--pink:light-dark(#ffc6df,#6b2f55);--pink2:light-dark(#ffe3ef,#3e2443);--hot:light-dark(#ff4fa3,#ff79bd);--blue:light-dark(#c4d8f7,#2f4673);--blue2:light-dark(#e6effc,#252f4d);--lav:light-dark(#d9c9f7,#4a3a78);--butter:light-dark(#fff1a8,#5a4f1f);--onHot:light-dark(#ffffff,#2b1230)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;padding-top:env(safe-area-inset-top);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
@@ -31,6 +31,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .bx{display:flex;gap:4px}.bx i{width:16px;height:16px;border:2px solid var(--ink);background:var(--win);border-radius:3px;display:block}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>try{var t=localStorage.getItem('babywords.v1.theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 
@@ -186,6 +187,9 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .sec:nth-of-type(2){background:var(--pink2)}
 .sec h3{font-family:Jua,sans-serif;font-weight:400;font-size:18px;margin:0 0 6px}
 .sec p{margin:0 0 10px;font-size:14px;color:var(--sub)}
+.seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--win)}
+.seg3 button{min-height:44px;border-radius:999px;font-family:Jua,sans-serif;font-size:16px;color:var(--sub)}
+.seg3 button[aria-pressed=true]{background:var(--hot);color:var(--onHot);box-shadow:inset 0 0 0 2px var(--ink)}
 .sec .btn{margin:4px 4px 0 0}
 .trash{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px dotted var(--lav);font-size:15px}
 .trash span{flex:1}
@@ -397,11 +401,17 @@ function exportData(){
   const arr=[...items.values()].filter(x=>x.kind!=='meta');
   return JSON.stringify({schemaVersion:1,app:'baby-words',exportedAt:stamp(),babies:arr.filter(x=>x.kind==='baby'),entries:arr.filter(x=>x.kind==='entry')},null,2);
 }
+const THEME=LS+'.theme';
+const getTheme=()=>{try{const t=localStorage.getItem(THEME);return t==='light'||t==='dark'?t:'auto'}catch(e){return 'auto'}};
+function setTheme(t){try{t==='auto'?localStorage.removeItem(THEME):localStorage.setItem(THEME,t)}catch(e){}
+  if(t==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t;
+  const m=document.querySelector('meta[name=theme-color]');if(m){const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);m.content=dark?'#1c1630':'#ffc6df'}}
 function openSettings(){
   const del=[...store().values()].filter(x=>x.deletedAt&&(x.kind==='entry'||x.kind==='baby')).sort((a,b)=>(b.deletedAt||'').localeCompare(a.deletedAt||''));
   const meta=store().get('meta'),last=meta&&meta.lastBackupAt;
   const where=({ok:'기록은 이 기기에 두 군데로 나눠 자동 저장돼요.'+(persisted?' 브라우저가 임의로 지우지 않도록 보호도 켜져 있어요.':''),loading:'저장 공간을 여는 중이에요.',weak:'저장 공간 하나가 막혀 있어요. 백업을 자주 받아주세요.',fail:'이 브라우저에서는 저장이 안 돼요. 사파리나 크롬으로 열어주세요.'}[sync]||'')+' 서버로는 아무것도 보내지 않아서, 폰을 바꾸거나 잃어버리면 백업 파일로만 되살릴 수 있어요.';
   openSheet('settings','settings.exe',`<h2>백업과 설정</h2><p class="who">${demo?'예시 모드에서는 백업할 수 없어요.':esc(where)}</p>
+  <div class="sec"><h3>화면 모드</h3><p>자동은 폰 설정(라이트·다크)을 따라가요.</p><div class="seg3" role="group" aria-label="화면 모드">${[['auto','자동'],['light','라이트'],['dark','다크']].map(([k,t])=>`<button data-act="theme" data-v="${k}" aria-pressed="${getTheme()===k}">${t}</button>`).join('')}</div></div>
   ${demo?'':`<div class="sec"><h3>백업 보내기</h3><p>모든 기록을 JSON 파일 하나로 만들어요. 카톡 나에게 보내기나 파일 앱, 구글 드라이브에 보관하세요. ${last?'마지막 백업: '+esc(dFull(last.slice(0,10))):'아직 백업한 적이 없어요.'}</p><button class="btn" data-act="export">백업 파일 보내기</button><button class="btn" data-act="copy">JSON 복사하기</button><div id="copyBox"></div></div>
   <div class="sec"><h3>백업 불러오기</h3><p>백업 파일의 기록을 지금 기록과 합쳐요. 같은 기록은 더 최근에 고친 쪽이 남고, 지워지는 건 없어요.</p><button class="btn" data-act="import">JSON 파일 고르기</button></div>`}
   <div class="sec"><h3>휴지통</h3><p>지운 기록은 여기서 되살릴 수 있어요.</p>${del.length?del.map(x=>`<div class="trash"><span>${x.kind==='baby'?'아기 프로필 · '+esc(x.name):esc(x.said)+(x.meaning?' → '+esc(x.meaning):'')}</span><button data-act="restore" data-id="${esc(x.id)}">되살리기</button></div>`).join(''):'<p style="margin:0">비어 있어요.</p>'}</div>`);
@@ -463,6 +473,7 @@ document.addEventListener('click',ev=>{
   else if(a==='flt'){ui.filter=v;ui.open=null;render()}
   else if(a==='close'){closeSheet()}
   else if(a==='menu'){openSettings()}
+  else if(a==='theme'){setTheme(v);document.querySelectorAll('.seg3 button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))}
   else if(a==='install'){openInstall()}
   else if(a==='noInstall'){try{localStorage.setItem(LS+'.noInstall','1')}catch(e){}closeSheet();render()}
   else if(a==='export'){doExport()}
