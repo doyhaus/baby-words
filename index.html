@@ -197,14 +197,15 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .trash span{flex:1}
 .trash button{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:14px}
 textarea.copy{width:100%;height:120px;font-size:13px;border-radius:8px;border:2px solid var(--ink);background:var(--win);padding:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{border:2px solid var(--ink);border-radius:18px;padding:16px;background:var(--pink2);box-shadow:3px 3px 0 var(--lav)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:0 4px 4px 0}
+.card{border:2px solid var(--ink);border-radius:18px;padding:14px 14px 16px;background:var(--pink2);box-shadow:3px 3px 0 var(--lav)}
 .card:nth-child(3n+2){background:var(--blue2)}.card:nth-child(3n){background:var(--win)}
-.card .big{font-family:Jua,sans-serif;font-size:24px;line-height:1.2;display:block}
+.card .big{font-family:Jua,sans-serif;font-size:21px;line-height:1.2;display:block}
 .card .m{color:var(--sub);font-size:14px;display:block;margin-top:4px}
 .card .n{font-size:14px;margin-top:8px;display:block}
-.card .a{display:inline-block;font-size:13px;margin-top:10px;padding:1px 10px;border-radius:999px;background:var(--win);border:1.5px solid var(--ink)}
-.rtabs{display:flex;gap:6px;margin:8px 0 14px}
+.card .d{display:inline-block;font-size:13px;color:var(--sub);margin-left:8px;white-space:nowrap}
+.card .a{display:inline-block;white-space:nowrap;font-size:13px;margin-top:10px;padding:1px 10px;border-radius:999px;background:var(--win);border:1.5px solid var(--ink)}
+.rtabs{display:flex;gap:6px;margin:8px -18px 14px;padding:8px 18px 10px;position:sticky;top:-18px;z-index:2;background:var(--win)}
 .rtabs button{flex:1;min-height:44px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:15px}
 .rtabs button[aria-pressed=true]{background:var(--pink);box-shadow:2px 2px 0 var(--ink)}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--win);border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:10px;align-items:center;z-index:20;font-size:15px;max-width:calc(100vw - 32px)}
@@ -397,7 +398,7 @@ function openRx(k){
   const es=entriesOf(b).filter(e=>e.reaction===k).sort((x,y)=>byTime(y,x));
   openSheet('rx','favorites.exe',`<h2>${RX[k].e} ${RX[k].t} 모아보기</h2><p class="who">${esc(b.name)}의 말 ${es.length}개</p>
   <div class="rtabs">${Object.entries(RX).map(([kk,v])=>`<button data-act="rx" data-v="${kk}" aria-pressed="${kk===k}">${v.e} ${v.t}</button>`).join('')}</div>
-  ${es.length?`<div class="cards">${es.map(e=>`<div class="card"><span class="big">${esc(e.said)}</span>${e.meaning?`<span class="m">→ ${esc(e.meaning)}</span>`:''}${e.note?`<span class="n">${esc(e.note)}</span>`:''}<span class="a">${esc(ageLabel(months(b.birthDate,e.spokenAt)))} · ${esc(dShort(e.spokenAt))}</span></div>`).join('')}</div>`:`<p class="nolist">아직 ${RX[k].t} 리액션을 단 말이 없어요.</p>`}`);
+  ${es.length?`<div class="cards">${es.map(e=>`<div class="card"><span class="big">${esc(e.said)}</span>${e.meaning?`<span class="m">→ ${esc(e.meaning)}</span>`:''}${e.note?`<span class="n">${esc(e.note)}</span>`:''}<span class="a">${esc(ageLabel(months(b.birthDate,e.spokenAt)))}</span><span class="d">${esc(dShort(e.spokenAt))}</span></div>`).join('')}</div>`:`<p class="nolist">아직 ${RX[k].t} 리액션을 단 말이 없어요.</p>`}`);
 }
 function exportData(){
   const arr=[...items.values()].filter(x=>x.kind!=='meta');
