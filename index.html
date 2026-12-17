@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffc6df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="아기말">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>아기 말 기록장</title>
+<meta name="description" content="아기가 처음 한 단어와 문장을 개월 수와 함께 기록하는 육아 기록장 앱이에요. 아기 프로필을 만들고 + 버튼으로 아기가 한 말, 실제 의미, 메모, 리액션을 남기면 개월별 타임라인과 단어·문장 개수가 자동으로 정리돼요. 핑크와 파우더 블루의 Y2K 레트로 컴퓨터 창 스타일로 꾸며졌고, 아기 어록장, 첫 단어 기록, 말 성장 일기라고도 불러요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&family=DM+Serif+Display:ital@0;1&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f1fb,#1c1630);--grid:light-dark(#e9def6,#2a2244);--win:light-dark(#ffffff,#271f3d);--ink:light-dark(#2b2340,#f5ecff);--sub:light-dark(#7a6c92,#b9aad6);--pink:light-dark(#ffc6df,#6b2f55);--pink2:light-dark(#ffe3ef,#3e2443);--hot:light-dark(#ff4fa3,#ff79bd);--blue:light-dark(#c4d8f7,#2f4673);--blue2:light-dark(#e6effc,#252f4d);--lav:light-dark(#d9c9f7,#4a3a78);--butter:light-dark(#fff1a8,#5a4f1f);--onHot:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;padding-top:env(safe-area-inset-top);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;background:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+h1,h2,.jua{font-family:Jua,"Gowun Dodum",sans-serif;font-weight:400}
+.px{font-family:Silkscreen,monospace;font-size:13px;letter-spacing:.02em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+.win{background:var(--win);border:2px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--lav);overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 12px;border-bottom:2px solid var(--ink);background:linear-gradient(90deg,var(--pink),var(--lav),var(--blue))}
+.bar .t{flex:1;font-family:Silkscreen,monospace;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bx{display:flex;gap:4px}.bx i{width:16px;height:16px;border:2px solid var(--ink);background:var(--win);border-radius:3px;display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.marq{background:var(--pink);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap;font-size:13px;padding:6px 0}
+.marq span{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+.checker{height:12px;background:conic-gradient(var(--ink) 25%,var(--win) 0 50%,var(--ink) 0 75%,var(--win) 0) 0 0/12px 12px;border-bottom:2px solid var(--ink)}
+.demo{background:var(--butter);text-align:center;font-size:14px;padding:8px 12px;border-bottom:2px solid var(--ink)}
+.demo button{text-decoration:underline;font-size:14px;margin-left:6px;min-height:32px}
+.top{display:flex;align-items:center;gap:10px;padding-top:16px}
+.logo{flex:1;font-family:"DM Serif Display",serif;font-style:italic;font-size:30px;line-height:1;color:var(--hot);-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--blue)}
+.logo small{display:block;font-family:Jua,sans-serif;font-style:normal;font-size:13px;color:var(--sub);-webkit-text-stroke:0;text-shadow:none;margin-top:4px}
+.pill{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--win);border:2px solid var(--ink);white-space:nowrap}
+.pill.ok::before{content:"♥ ";color:var(--hot)}
+.pill.warn{background:var(--butter)}
+.icon{width:44px;height:44px;border-radius:8px;background:var(--win);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--lav);font-size:20px;display:grid;place-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px 6px;scrollbar-width:none}
+.chip{flex:none;min-height:44px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--win);border:2px solid var(--ink);display:flex;align-items:center;gap:8px;font-size:15px}
+.chip .av{width:30px;height:30px;border-radius:50%;background:var(--blue);border:2px solid var(--ink);display:grid;place-items:center;font-family:Jua,sans-serif;font-size:14px}
+.chip.on{background:var(--pink);box-shadow:2px 2px 0 var(--ink)}
+.chip.add{padding:6px 16px;border-style:dashed;color:var(--sub)}
+.hero{position:relative;padding:18px 18px 20px;background:var(--pink2)}
+.hero h1{font-size:clamp(34px,9vw,50px);line-height:1.05;margin:0}
+.hero h1 em{font-style:normal;color:var(--hot)}
+.hero p{margin:8px 0 0;color:var(--sub);font-size:15px}
+.spk{position:absolute;color:var(--hot);font-size:22px;line-height:1;pointer-events:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.stat{padding:14px 12px;text-align:center}
+.stat+.stat{border-left:2px dashed var(--lav)}
+.stat b{display:block;font-family:Jua,sans-serif;font-weight:400;font-size:clamp(28px,8vw,38px);line-height:1.1}
+.stat span{font-size:13px;color:var(--sub)}
+.stat.new b{color:var(--hot)}
+.rx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.rxb{min-height:52px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px;background:var(--blue2);border:2px solid var(--ink);border-radius:999px;box-shadow:2px 2px 0 var(--lav)}
+.rxb:nth-child(2){background:var(--pink2)}.rxb:nth-child(3){background:var(--butter)}
+.rxb i{font-style:normal;font-size:22px}
+.rxb b{font-family:Jua,sans-serif;font-weight:400}
+.empty{text-align:center;padding:26px 18px 24px;background:var(--pink2)}
+.empty h1{font-size:34px;margin:0}
+.empty p{color:var(--sub);margin:8px 0 18px}
+.btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{min-height:48px;padding:10px 20px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-family:Jua,"Gowun Dodum",sans-serif;font-size:17px;box-shadow:2px 2px 0 var(--lav)}
+.safe{margin-top:16px}
+.gbox{background:var(--blue2);padding:18px 20px 14px}
+.gbox h3{font-family:Jua,sans-serif;font-weight:400;font-size:20px;margin:0 0 10px}
+.gbox ol{margin:0;padding-left:22px}
+.gbox li{margin:0 0 10px;font-size:15px;line-height:1.5}
+.gbox li b{font-family:Jua,sans-serif;font-weight:400;font-size:16px;display:block}
+.btn.primary{background:var(--hot);color:var(--onHot);font-family:Jua,sans-serif;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
+</style>
+<div class="marq px" aria-hidden="true"><span>✦ new word alert ✦ 오늘 아기가 한 말을 남겨요 ✦ 처음 한 말은 한 번만 세요 ✦ 가끔 백업해두면 안심 ✦ baby words diary ✦</span></div>
+<div id="demoBar" class="demo" hidden>예시 데이터로 둘러보는 중이에요. 여기서 쓴 건 저장되지 않아요.<button data-act="exitDemo">예시 끝내기</button></div>
+<header class="wrap">
+  <div class="top">
+    <div class="logo">baby words<small>아기 말 기록장</small></div>
+    <span id="sync" class="pill">불러오는 중</span>
+    <button class="icon" data-act="menu" aria-label="백업과 설정">⋯</button>
+  </div>
+  <div id="babies" class="chips"></div>
+  <div id="heroBox"></div>
+  <div id="rx" class="rx"></div>
+</header>
+
+<style>
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 10px}
+.tools input{flex:1 1 180px;min-height:44px;border-radius:8px;border:2px solid var(--ink);background:var(--win);padding:8px 14px;font-size:16px;box-shadow:2px 2px 0 var(--lav)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{min-height:44px;padding:8px 14px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--win)}
+.nudge{display:flex;align-items:center;gap:10px;background:var(--butter);border:2px solid var(--ink);border-radius:8px;padding:10px 12px;margin:0 0 12px;font-size:14px;box-shadow:3px 3px 0 var(--lav);transform:rotate(-.6deg)}
+.nudge span{flex:1}
+.nudge.alert{background:var(--pink);transform:rotate(.4deg)}
+.nudge button{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:14px}
+.listwin .body{padding:0 10px 10px}
+.mh{position:sticky;top:0;z-index:2;background:var(--win);padding:10px 2px 6px;display:flex;align-items:center;gap:8px}
+.mh b{font-family:Jua,sans-serif;font-weight:400;font-size:16px;background:var(--pink);border:2px solid var(--ink);border-radius:999px;padding:2px 14px}
+.mh span{font-size:13px;color:var(--sub)}
+.mh::after{content:"";flex:1;border-top:2px dotted var(--lav)}
+.row{border:2px solid var(--ink);border-radius:10px;margin-bottom:6px;background:var(--win)}
+.row.t-word{background:linear-gradient(90deg,var(--pink2) 0 8px,var(--win) 8px)}
+.row.t-sentence{background:linear-gradient(90deg,var(--blue2) 0 8px,var(--win) 8px)}
+.rmain{width:100%;display:grid;grid-template-columns:auto minmax(0,auto) minmax(0,1fr) auto auto;align-items:center;gap:8px;padding:10px 10px 10px 16px;text-align:left;min-height:52px}
+.tag{font-size:13px;padding:1px 9px;border-radius:999px;border:1.5px solid var(--ink);background:var(--pink)}
+.t-sentence .tag{background:var(--blue)}
+.said{font-family:Jua,sans-serif;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+.mean{color:var(--sub);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mean::before{content:"→ "}
+.mean.none{color:color-mix(in srgb,var(--sub) 55%,transparent)}
+.ri{font-size:18px;width:22px;text-align:center}
+.dt{font-size:13px;color:var(--sub);white-space:nowrap}
+.dot{font-style:normal;color:var(--hot);margin-left:4px}
+.more{padding:0 14px 14px 16px;border-top:2px dashed var(--lav)}
+.more p{margin:10px 0 0}
+.more .lb{font-size:13px;color:var(--sub);display:block}
+.badge{display:inline-block;font-size:13px;padding:3px 12px;border-radius:999px;background:var(--butter);border:1.5px solid var(--ink);margin-top:10px}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.acts button{min-height:40px;padding:6px 16px;border-radius:999px;border:2px solid var(--ink);font-size:14px;background:var(--win)}
+.acts .danger{color:var(--hot);border-color:var(--hot)}
+.acts .danger.sure{background:var(--hot);color:var(--onHot)}
+.nolist{text-align:center;color:var(--sub);padding:36px 0}
+.foot{height:110px}
+.fab{position:fixed;right:max(16px,calc(50vw - 304px));bottom:24px;width:66px;height:66px;border-radius:50%;background:var(--hot);color:var(--onHot);font-size:38px;line-height:1;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);z-index:5}
+</style>
+<main class="wrap" id="main">
+  <div class="tools" id="tools">
+    <input id="q" type="search" placeholder="한 말이나 의미로 찾기" aria-label="기록 검색">
+    <div class="seg" id="flt">
+      <button data-act="flt" data-v="all" aria-pressed="true">전체</button>
+      <button data-act="flt" data-v="word" aria-pressed="false">단어</button>
+      <button data-act="flt" data-v="sentence" aria-pressed="false">문장</button>
+      <button data-act="flt" data-v="empty" aria-pressed="false">의미 안 쓴 것</button>
+    </div>
+  </div>
+  <div id="nudge"></div>
+  <div class="win listwin" id="listWin"><div class="bar"><span class="t">♡ words_diary.txt</span><span class="bx" aria-hidden="true"><i></i><i></i><i></i></span></div><div class="body" id="list"></div></div>
+  <div class="foot"></div>
+</main>
+<button id="fab" class="fab" data-act="add" aria-label="말 기록하기">+</button>
+
+<style>
+.sheet{position:fixed;inset:0;background:rgba(43,35,64,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px 0}
+.panel{width:100%;max-width:620px;max-height:90vh;display:flex;flex-direction:column;border-radius:10px 10px 0 0;border-bottom:0;box-shadow:4px 0 0 var(--lav)}
+.panel .bar .x{width:32px;height:32px;border:2px solid var(--ink);border-radius:4px;background:var(--win);font-size:18px;line-height:1}
+.pbody{overflow-y:auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+.pbody h2{font-size:26px;margin:0 0 2px}
+.pbody .who{color:var(--sub);margin:0 0 14px;font-size:14px}
+.seg2{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;margin-bottom:14px;background:var(--blue2)}
+.seg2 button{min-height:44px;border-radius:999px;font-family:Jua,sans-serif;font-size:17px;color:var(--sub)}
+.seg2 button[aria-pressed=true]{background:var(--hot);color:var(--onHot);box-shadow:inset 0 0 0 2px var(--ink)}
+.f{display:block;margin-bottom:12px;font-size:14px;color:var(--sub)}
+.f b{color:var(--hot);font-weight:400}
+.f input,.f textarea{display:block;width:100%;margin-top:6px;border:2px solid var(--ink);background:var(--win);border-radius:8px;padding:12px 14px;font-size:16px;color:var(--ink)}
+.f input#fSaid{font-family:Jua,sans-serif;font-size:22px;background:var(--pink2)}
+.hint{font-size:14px;margin:-6px 0 12px;color:var(--sub)}
+.hint.on{background:var(--butter);color:var(--ink);border:1.5px solid var(--ink);border-radius:8px;padding:8px 12px}
+.hint.err{color:var(--hot)}
+.rxpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:18px}
+.rxpick button{min-height:58px;border-radius:12px;background:var(--win);border:2px solid var(--ink);font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.rxpick button i{font-style:normal;font-size:22px}
+.rxpick button[aria-pressed=true]{background:var(--pink);box-shadow:2px 2px 0 var(--ink)}
+.formacts{display:flex;gap:8px}
+.formacts .btn{flex:1}
+.sec{border:2px solid var(--ink);border-radius:8px;padding:14px 16px;margin-bottom:12px;background:var(--blue2)}
+.sec:nth-of-type(2){background:var(--pink2)}
+.sec h3{font-family:Jua,sans-serif;font-weight:400;font-size:18px;margin:0 0 6px}
+.sec p{margin:0 0 10px;font-size:14px;color:var(--sub)}
+.sec .btn{margin:4px 4px 0 0}
+.trash{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px dotted var(--lav);font-size:15px}
+.trash span{flex:1}
+.trash button{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:14px}
+textarea.copy{width:100%;height:120px;font-size:13px;border-radius:8px;border:2px solid var(--ink);background:var(--win);padding:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{border:2px solid var(--ink);border-radius:18px;padding:16px;background:var(--pink2);box-shadow:3px 3px 0 var(--lav)}
+.card:nth-child(3n+2){background:var(--blue2)}.card:nth-child(3n){background:var(--win)}
+.card .big{font-family:Jua,sans-serif;font-size:24px;line-height:1.2;display:block}
+.card .m{color:var(--sub);font-size:14px;display:block;margin-top:4px}
+.card .n{font-size:14px;margin-top:8px;display:block}
+.card .a{display:inline-block;font-size:13px;margin-top:10px;padding:1px 10px;border-radius:999px;background:var(--win);border:1.5px solid var(--ink)}
+.rtabs{display:flex;gap:6px;margin:8px 0 14px}
+.rtabs button{flex:1;min-height:44px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:15px}
+.rtabs button[aria-pressed=true]{background:var(--pink);box-shadow:2px 2px 0 var(--ink)}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--win);border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:10px;align-items:center;z-index:20;font-size:15px;max-width:calc(100vw - 32px)}
+.toast button{color:var(--pink);font-family:Jua,sans-serif;min-height:36px;padding:0 8px;font-size:16px}
+</style>
+<div id="sheet" class="sheet" hidden><div class="panel win" id="panel" role="dialog" aria-modal="true"></div></div>
+<div id="toast" class="toast" hidden></div>
+<input id="fileIn" type="file" accept="application/json,.json" hidden>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const LS='babywords.v1';
+const RX={funny:{e:'😂',t:'웃김'},lol:{e:'🤣',t:'빵터짐'},touched:{e:'🥹',t:'감동'}};
+const DOW='일월화수목금토';
+const items=new Map();
+let demo=null,idb=null,lsOk=true,persisted=false,sync='loading',toastTimer=null;
+const ui={baby:null,filter:'all',q:'',open:null,confirm:null,draft:null,sheet:null,form:null};
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const stamp=()=>new Date().toISOString();
+const newId=p=>p+'_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return {y,m,d}};
+const dim=(y,m)=>new Date(y,m,0).getDate();
+const validDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(s||'');
+function months(birth,on){const b=parse(birth),o=parse(on);let m=(o.y-b.y)*12+(o.m-b.m);if(o.d<Math.min(b.d,dim(o.y,o.m)))m--;return m}
+function ageLabel(m){if(m<0)return '태어나기 전';if(m<=36)return m+'개월';const y=Math.floor(m/12),r=m%12;return r?y+'살 '+r+'개월':y+'살'}
+const wd=o=>DOW[new Date(o.y,o.m-1,o.d).getDay()];
+const dShort=s=>{const o=parse(s);return o.m+'/'+o.d+'('+wd(o)+')'};
+const dFull=s=>{const o=parse(s);return o.y+'.'+pad(o.m)+'.'+pad(o.d)+'('+wd(o)+')'};
+const norm=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
+const store=()=>demo||items;
+const live=k=>[...store().values()].filter(x=>x&&x.kind===k&&!x.deletedAt);
+const babies=()=>live('baby').sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
+const curBaby=()=>{const bs=babies();return bs.find(b=>b.id===ui.baby)||bs[0]||null};
+const entriesOf=b=>b?live('entry').filter(e=>e.babyId===b.id):[];
+const byTime=(a,b)=>(a.spokenAt+a.createdAt).localeCompare(b.spokenAt+b.createdAt);
+function firsts(list){const f=new Map();[...list].sort(byTime).forEach(e=>{const k=e.type+':'+norm(e.said);if(!f.has(k))f.set(k,e)});return f}
+const isFirst=(f,e)=>f.get(e.type+':'+norm(e.said))===e;
+const barHtml=(t,close)=>`<div class="bar"><span class="t">♡ ${t}</span>${close?'<button class="x" data-act="close" aria-label="닫기">×</button>':'<span class="bx" aria-hidden="true"><i></i><i></i><i></i></span>'}</div>`;
+
+/* ---------- 저장 ---------- */
+function cache(){if(demo)return;try{localStorage.setItem(LS,JSON.stringify([...items.values()]));lsOk=true}catch(e){lsOk=false}}
+function openDB(){return new Promise(res=>{try{const r=indexedDB.open('babywords',1);r.onupgradeneeded=()=>r.result.createObjectStore('items',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);r.onblocked=()=>res(null)}catch(e){res(null)}})}
+function idbAll(){return new Promise(res=>{if(!idb)return res([]);try{const q=idb.transaction('items').objectStore('items').getAll();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>res([])}catch(e){res([])}})}
+function idbPut(it){return new Promise(res=>{if(!idb)return res(false);try{const tx=idb.transaction('items','readwrite');tx.objectStore('items').put(JSON.parse(JSON.stringify(it)));tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)}catch(e){res(false)}})}
+function put(it){
+  it.updatedAt=stamp();
+  if(demo){demo.set(it.id,it);render();return}
+  items.set(it.id,it);cache();render();
+  idbPut(it).then(ok=>{if(!ok&&!lsOk){setSync('fail');toast('저장에 실패했어요. 지금 바로 백업해 주세요.')}});
+}
+function setSync(s){sync=s;const el=$('#sync');const map={loading:['불러오는 중',''],ok:['이 기기에 저장됨','ok'],weak:['저장 불안정','warn'],fail:['저장 안 됨','warn']};
+  const [t,c]=demo?['예시 모드','warn']:map[s];el.textContent=t;el.className='pill '+c}
+async function connect(){
+  idb=await openDB();
+  const fromIdb=await idbAll();
+  fromIdb.forEach(v=>{const l=items.get(v.id);if(!l||(v.updatedAt||'')>=(l.updatedAt||''))items.set(v.id,v)});
+  const ids=new Set(fromIdb.map(v=>v.id));
+  items.forEach(l=>{const r=fromIdb.find(v=>v.id===l.id);if(!ids.has(l.id)||(l.updatedAt||'')>(r.updatedAt||''))idbPut(l)});
+  try{if(navigator.storage&&navigator.storage.persist)persisted=await navigator.storage.persist()}catch(e){}
+  cache();setSync(idb&&lsOk?'ok':(idb||lsOk?'weak':'fail'));render();
+}
+/* ---------- 화면 ---------- */
+const sparks=`<span class="spk" style="right:18px;top:14px">✦</span><span class="spk" style="right:46px;top:40px;font-size:14px;color:var(--sub)">✧</span><span class="spk" style="right:24px;bottom:16px;font-size:16px">♡</span>`;
+function render(){
+  $('#demoBar').hidden=!demo;setSync(sync);
+  const bs=babies(),b=curBaby();
+  $('#babies').innerHTML=bs.map(x=>`<button class="chip${b&&x.id===b.id?' on':''}" data-act="baby" data-id="${esc(x.id)}" aria-pressed="${!!(b&&x.id===b.id)}"><span class="av">${esc([...x.name][0]||'아')}</span>${esc(x.name)} · ${esc(ageLabel(months(x.birthDate,today())))}</button>`).join('')+(bs.length?`<button class="chip add" data-act="addBaby">+ 아기 추가</button>`:'');
+  const has=!!b;
+  ['#rx','#tools','#fab','#listWin','#nudge'].forEach(s=>$(s).hidden=!has);
+  if(!has){
+    $('#heroBox').innerHTML=`<div class="win">${barHtml('welcome.exe')}<div class="empty"><h1>첫 말을 기다리는 중</h1><p>아기 이름과 생년월일로 프로필을 만들면<br>말한 날마다 몇 개월에 한 말인지 자동으로 계산해요.</p><div class="btns"><button class="btn primary" data-act="addBaby">아기 프로필 만들기</button><button class="btn" data-act="demo">예시로 둘러보기</button></div></div></div><div class="win safe">${barHtml('keep_safe.txt')}<div class="gbox"><h3>기록이 사라지지 않게</h3><ol><li><b>사파리나 크롬으로 열기</b>인스타나 카톡 안에서 열린 화면에서는 기록이 사라질 수 있어요.</li><li><b>홈 화면에 추가해서 쓰기</b>앱처럼 열리고, 브라우저가 기록을 정리해버릴 위험이 줄어요.</li><li><b>백업 파일 자주 보내기</b>오른쪽 위 ⋯ 메뉴에서 백업 파일을 카톡 나에게 보내기나 파일 앱에 보관해요.</li><li><b>폰을 바꿀 때는 불러오기</b>새 폰에서 ⋯ 메뉴의 백업 불러오기로 그대로 되살려요.</li><li><b>사이트 데이터 지우지 않기</b>브라우저의 방문 기록과 사이트 데이터를 지우면 기록도 함께 지워져요.</li></ol></div></div>`;
+    return;
+  }
+  const nowM=months(b.birthDate,today()),es=entriesOf(b),f=firsts(es);
+  const uniq=[...f.values()];
+  const w=uniq.filter(e=>e.type==='word').length,s=uniq.filter(e=>e.type==='sentence').length;
+  const fresh=uniq.filter(e=>months(b.birthDate,e.spokenAt)===nowM).length;
+  $('#heroBox').innerHTML=`<div class="win">${barHtml('my_baby.exe')}<div class="hero">${sparks}<h1>${esc(b.name)} <em>${esc(ageLabel(nowM))}</em></h1><p>${esc(dFull(b.birthDate))} 출생 · 지금까지 ${uniq.length}개의 말</p></div><div class="stats"><div class="stat"><b>${w}</b><span>말한 단어</span></div><div class="stat"><b>${s}</b><span>말한 문장</span></div><div class="stat new"><b>+${fresh}</b><span>${esc(ageLabel(nowM))} 새 말</span></div></div></div>`;
+  $('#rx').innerHTML=Object.entries(RX).map(([k,v])=>`<button class="rxb" data-act="rx" data-v="${k}" aria-label="${v.t} 모아보기"><i>${v.e}</i>${v.t} <b>${es.filter(e=>e.reaction===k).length}</b></button>`).join('');
+  document.querySelectorAll('#flt button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ui.filter));
+  renderNudge(es);renderList();
+}
+const standalone=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const inApp=()=>/Instagram|FBAN|FBAV|KAKAOTALK|NAVER|Line\//i.test(navigator.userAgent);
+function renderNudge(es){
+  const el=$('#nudge');let html='';
+  if(!demo&&inApp())html+=`<div class="nudge alert"><span>지금은 인스타·카톡 안의 브라우저예요. 여기서 쓴 기록은 사라질 수 있어요. 오른쪽 위 메뉴에서 사파리나 크롬으로 열어주세요.</span><button data-act="install">방법 보기</button></div>`;
+  else if(!demo&&!standalone()&&!localStorage.getItem(LS+'.noInstall'))html+=`<div class="nudge"><span>홈 화면에 추가하면 앱처럼 열리고 기록도 더 안전하게 지켜져요.</span><button data-act="install">추가 방법</button></div>`;
+  if(!demo&&es.length){
+    const meta=store().get('meta')||{},last=meta.lastBackupAt,since=meta.sinceBackup||0;
+    const days=last?Math.floor((Date.now()-Date.parse(last))/864e5):null;
+    if((days===null&&es.length>=3)||(days!==null&&days>=30)||since>=10)
+      html+=`<div class="nudge"><span>${days===null?'아직 백업이 없어요. 폰을 바꾸거나 잃어버려도 지킬 수 있게 한 번 받아두세요.':since>=10?'백업 후 새 기록이 '+since+'개 쌓였어요.':'마지막 백업이 '+days+'일 전이에요.'}</span><button data-act="menu">백업하기</button></div>`;
+  }
+  el.innerHTML=html;
+}
+function openInstall(){
+  openSheet('install','install_guide.txt',`<h2>홈 화면에 추가하기</h2><p class="who">한 번만 해두면 앱처럼 열리고, 브라우저가 기록을 정리해버릴 위험이 줄어요.</p>
+  ${inApp()?`<div class="sec"><h3>먼저 브라우저 바꾸기</h3><p>인스타그램이나 카톡에서 링크를 열었다면 오른쪽 위 ⋯ 메뉴에서 '외부 브라우저로 열기'(아이폰은 Safari, 안드로이드는 Chrome)를 눌러주세요.</p></div>`:''}
+  <div class="sec"><h3>아이폰 (Safari)</h3><p>1. 아래쪽 공유 버튼(네모에 위 화살표)을 눌러요.<br>2. '홈 화면에 추가'를 눌러요.<br>3. 이제 홈 화면의 아이콘으로 열어서 써주세요.</p></div>
+  <div class="sec"><h3>안드로이드 (Chrome)</h3><p>1. 오른쪽 위 ⋮ 메뉴를 눌러요.<br>2. '홈 화면에 추가' 또는 '앱 설치'를 눌러요.<br>3. 홈 화면의 아이콘으로 열어서 써주세요.</p></div>
+  <p class="who">홈 화면 앱과 브라우저는 저장 공간이 따로일 수 있어요. 브라우저에서 이미 기록했다면, 백업을 받은 뒤 홈 화면 앱에서 불러오세요.</p>
+  <div class="formacts"><button class="btn" data-act="noInstall">다시 보지 않기</button><button class="btn primary" data-act="close">알겠어요</button></div>`);
+}
+function renderList(){
+  const b=curBaby();if(!b)return;
+  const all=entriesOf(b),f=firsts(all),q=norm(ui.q);
+  let es=all.filter(e=>ui.filter==='all'||(ui.filter==='empty'?!e.meaning:e.type===ui.filter));
+  if(q)es=es.filter(e=>norm(e.said+e.meaning+e.note).includes(q));
+  es.sort((a,b2)=>byTime(b2,a));
+  if(!es.length){$('#list').innerHTML=`<p class="nolist">${all.length?'조건에 맞는 기록이 없어요.':'아직 기록이 없어요.<br>아래 + 버튼으로 첫 말을 남겨보세요.'}</p>`;return}
+  let html='',cur=null;
+  const counts={};es.forEach(e=>{const m=months(b.birthDate,e.spokenAt);counts[m]=(counts[m]||0)+1});
+  for(const e of es){
+    const m=months(b.birthDate,e.spokenAt);
+    if(m!==cur){cur=m;html+=`<div class="mh"><b>${esc(ageLabel(m))}</b><span>${counts[m]}개</span></div>`}
+    const open=ui.open===e.id,first=isFirst(f,e);
+    html+=`<div class="row t-${e.type==='sentence'?'sentence':'word'}"><button class="rmain" data-act="toggle" data-id="${esc(e.id)}" aria-expanded="${open}"><span class="tag">${e.type==='sentence'?'문장':'단어'}</span><span class="said">${esc(e.said)}</span><span class="mean${e.meaning?'':' none'}">${e.meaning?esc(e.meaning):'의미 추가'}${e.note?'<i class="dot" aria-label="메모 있음">♥</i>':''}</span><span class="ri">${e.reaction&&RX[e.reaction]?RX[e.reaction].e:''}</span><span class="dt">${esc(dShort(e.spokenAt))}</span></button>`;
+    if(open){
+      const firstE=f.get(e.type+':'+norm(e.said));
+      html+=`<div class="more">${e.meaning?`<p><span class="lb">실제 의미</span>${esc(e.meaning)}</p>`:''}${e.note?`<p><span class="lb">기록하고 싶은 것</span>${esc(e.note).replace(/\n/g,'<br>')}</p>`:''}<span class="badge">${esc(ageLabel(m))} · ${esc(dFull(e.spokenAt))} · ${first?'처음 한 말':esc(ageLabel(months(b.birthDate,firstE.spokenAt)))+'에 처음 한 말을 다시 함'}</span><div class="acts">${e.meaning?'':`<button data-act="edit" data-id="${esc(e.id)}" data-focus="fMean">의미 추가</button>`}<button data-act="edit" data-id="${esc(e.id)}">수정</button><button class="danger${ui.confirm===e.id?' sure':''}" data-act="del" data-id="${esc(e.id)}">${ui.confirm===e.id?'정말 삭제할까요?':'삭제'}</button></div></div>`;
+    }
+    html+='</div>';
+  }
+  $('#list').innerHTML=html;
+}
+
+/* ---------- 시트 ---------- */
+function openSheet(kind,file,html,focus){ui.sheet=kind;$('#panel').innerHTML=barHtml(file,true)+'<div class="pbody">'+html+'</div>';$('#sheet').hidden=false;document.body.style.overflow='hidden';const f=focus&&$('#'+focus);if(f)setTimeout(()=>f.focus(),30)}
+function closeSheet(){ui.sheet=null;ui.form=null;ui.draft=null;$('#sheet').hidden=true;document.body.style.overflow=''}
+
+function openEntry(e,focus,draft){
+  const b=curBaby();if(!b)return;
+  const d=draft||(e?{...e}:{type:'word',said:'',meaning:'',note:'',spokenAt:today(),reaction:null});
+  ui.form={id:e?e.id:(draft&&draft.id)||null,type:d.type||'word',reaction:d.reaction||null};
+  openSheet('entry',ui.form.id?'edit_word.exe':'new_word.exe',`<h2>${ui.form.id?'기록 수정':'말 기록하기'}</h2><p class="who">${esc(b.name)}의 말</p>
+  <div class="seg2" role="group" aria-label="종류"><button data-act="type" data-v="word" aria-pressed="${ui.form.type==='word'}">단어</button><button data-act="type" data-v="sentence" aria-pressed="${ui.form.type==='sentence'}">문장</button></div>
+  <label class="f">아기가 한 말 <b>*</b><input id="fSaid" maxlength="200" autocomplete="off" value="${esc(d.said)}" placeholder="예: 빠빠"></label><p id="dupHint" class="hint"></p>
+  <label class="f">실제 의미<input id="fMean" maxlength="200" autocomplete="off" value="${esc(d.meaning)}" placeholder="예: 바나나"></label>
+  <label class="f">기록하고 싶은 것<textarea id="fNote" rows="3" maxlength="2000" placeholder="상황, 표정, 누구에게 한 말인지">${esc(d.note)}</textarea></label>
+  <label class="f">말한 날<input id="fDate" type="date" value="${esc(d.spokenAt)}" min="${esc(b.birthDate)}" max="${today()}"></label><p id="ageHint" class="hint"></p>
+  <div class="f" style="margin-bottom:6px">리액션 (하나만, 안 골라도 돼요)</div>
+  <div class="rxpick">${Object.entries(RX).map(([k,v])=>`<button data-act="pickrx" data-v="${k}" aria-pressed="${ui.form.reaction===k}"><i>${v.e}</i>${v.t}</button>`).join('')}</div>
+  <div class="formacts"><button class="btn" data-act="close">취소</button><button class="btn primary" data-act="saveEntry">저장</button></div>`,focus||(e?null:'fSaid'));
+  hints();
+}
+function readEntry(){return {id:ui.form.id,type:ui.form.type,reaction:ui.form.reaction,said:$('#fSaid').value,meaning:$('#fMean').value,note:$('#fNote').value,spokenAt:$('#fDate').value}}
+function hints(){
+  if(ui.sheet!=='entry')return;
+  const b=curBaby(),d=readEntry();ui.draft=d;
+  const ah=$('#ageHint'),dh=$('#dupHint');
+  if(!validDate(d.spokenAt)){ah.textContent='날짜를 골라주세요.';ah.className='hint err'}
+  else if(d.spokenAt<b.birthDate){ah.textContent='생일보다 앞선 날짜예요.';ah.className='hint err'}
+  else{ah.textContent='→ '+ageLabel(months(b.birthDate,d.spokenAt))+'에 한 말로 기록돼요.';ah.className='hint'}
+  const k=norm(d.said);
+  const same=k?entriesOf(b).filter(e=>e.id!==d.id&&e.type===d.type&&norm(e.said)===k).sort(byTime)[0]:null;
+  if(same){dh.textContent=ageLabel(months(b.birthDate,same.spokenAt))+' · '+dShort(same.spokenAt)+'에 처음 기록한 말이에요. 저장하면 다시 한 말로 남고, 개수에는 한 번만 세요.';dh.className='hint on'}
+  else{dh.textContent='';dh.className='hint'}
+}
+function saveEntry(){
+  const b=curBaby(),d=readEntry();
+  if(!d.said.trim()){$('#fSaid').focus();$('#dupHint').textContent='아기가 한 말은 꼭 써주세요.';$('#dupHint').className='hint err';return}
+  if(!validDate(d.spokenAt)||d.spokenAt<b.birthDate){$('#fDate').focus();return}
+  const old=d.id?store().get(d.id):null;
+  const it={...(old||{}),id:old?old.id:newId('e'),kind:'entry',babyId:old?old.babyId:b.id,type:d.type,said:d.said.trim(),meaning:d.meaning.trim(),note:d.note.trim(),spokenAt:d.spokenAt,reaction:d.reaction||null,createdAt:old?old.createdAt:stamp(),deletedAt:null};
+  closeSheet();ui.open=it.id;put(it);if(!old)bumpBackup();toast(old?'수정했어요.':'기록했어요.');
+}
+function openBaby(b){
+  ui.form={id:b?b.id:null};
+  openSheet('baby','baby_profile.exe',`<h2>${b?'아기 프로필 수정':'아기 프로필 만들기'}</h2><p class="who">생년월일로 개월 수가 자동 계산돼요.</p>
+  <label class="f">이름 <b>*</b><input id="bName" maxlength="30" autocomplete="off" value="${esc(b?b.name:'')}"></label>
+  <label class="f">생년월일 <b>*</b><input id="bBirth" type="date" max="${today()}" value="${esc(b?b.birthDate:'')}"></label><p id="bHint" class="hint"></p>
+  <div class="formacts"><button class="btn" data-act="close">취소</button><button class="btn primary" data-act="saveBaby">저장</button></div>
+  ${b?`<div class="acts" style="margin-top:16px"><button class="danger" data-act="delBaby">프로필 삭제</button></div>`:''}`,'bName');
+}
+function saveBaby(){
+  const name=$('#bName').value.trim(),birth=$('#bBirth').value,h=$('#bHint');
+  if(!name){$('#bName').focus();h.textContent='이름을 써주세요.';h.className='hint err';return}
+  if(!validDate(birth)){$('#bBirth').focus();h.textContent='생년월일을 골라주세요.';h.className='hint err';return}
+  const old=ui.form.id?store().get(ui.form.id):null;
+  const it={...(old||{}),id:old?old.id:newId('b'),kind:'baby',name,birthDate:birth,createdAt:old?old.createdAt:stamp(),deletedAt:null};
+  ui.baby=it.id;try{localStorage.setItem(LS+'.baby',it.id)}catch(e){}
+  closeSheet();put(it);
+}
+function openRx(k){
+  const b=curBaby();
+  const es=entriesOf(b).filter(e=>e.reaction===k).sort((x,y)=>byTime(y,x));
+  openSheet('rx','favorites.exe',`<h2>${RX[k].e} ${RX[k].t} 모아보기</h2><p class="who">${esc(b.name)}의 말 ${es.length}개</p>
+  <div class="rtabs">${Object.entries(RX).map(([kk,v])=>`<button data-act="rx" data-v="${kk}" aria-pressed="${kk===k}">${v.e} ${v.t}</button>`).join('')}</div>
+  ${es.length?`<div class="cards">${es.map(e=>`<div class="card"><span class="big">${esc(e.said)}</span>${e.meaning?`<span class="m">→ ${esc(e.meaning)}</span>`:''}${e.note?`<span class="n">${esc(e.note)}</span>`:''}<span class="a">${esc(ageLabel(months(b.birthDate,e.spokenAt)))} · ${esc(dShort(e.spokenAt))}</span></div>`).join('')}</div>`:`<p class="nolist">아직 ${RX[k].t} 리액션을 단 말이 없어요.</p>`}`);
+}
+function exportData(){
+  const arr=[...items.values()].filter(x=>x.kind!=='meta');
+  return JSON.stringify({schemaVersion:1,app:'baby-words',exportedAt:stamp(),babies:arr.filter(x=>x.kind==='baby'),entries:arr.filter(x=>x.kind==='entry')},null,2);
+}
+function openSettings(){
+  const del=[...store().values()].filter(x=>x.deletedAt&&(x.kind==='entry'||x.kind==='baby')).sort((a,b)=>(b.deletedAt||'').localeCompare(a.deletedAt||''));
+  const meta=store().get('meta'),last=meta&&meta.lastBackupAt;
+  const where=({ok:'기록은 이 기기에 두 군데로 나눠 자동 저장돼요.'+(persisted?' 브라우저가 임의로 지우지 않도록 보호도 켜져 있어요.':''),loading:'저장 공간을 여는 중이에요.',weak:'저장 공간 하나가 막혀 있어요. 백업을 자주 받아주세요.',fail:'이 브라우저에서는 저장이 안 돼요. 사파리나 크롬으로 열어주세요.'}[sync]||'')+' 서버로는 아무것도 보내지 않아서, 폰을 바꾸거나 잃어버리면 백업 파일로만 되살릴 수 있어요.';
+  openSheet('settings','settings.exe',`<h2>백업과 설정</h2><p class="who">${demo?'예시 모드에서는 백업할 수 없어요.':esc(where)}</p>
+  ${demo?'':`<div class="sec"><h3>백업 보내기</h3><p>모든 기록을 JSON 파일 하나로 만들어요. 카톡 나에게 보내기나 파일 앱, 구글 드라이브에 보관하세요. ${last?'마지막 백업: '+esc(dFull(last.slice(0,10))):'아직 백업한 적이 없어요.'}</p><button class="btn" data-act="export">백업 파일 보내기</button><button class="btn" data-act="copy">JSON 복사하기</button><div id="copyBox"></div></div>
+  <div class="sec"><h3>백업 불러오기</h3><p>백업 파일의 기록을 지금 기록과 합쳐요. 같은 기록은 더 최근에 고친 쪽이 남고, 지워지는 건 없어요.</p><button class="btn" data-act="import">JSON 파일 고르기</button></div>`}
+  <div class="sec"><h3>휴지통</h3><p>지운 기록은 여기서 되살릴 수 있어요.</p>${del.length?del.map(x=>`<div class="trash"><span>${x.kind==='baby'?'아기 프로필 · '+esc(x.name):esc(x.said)+(x.meaning?' → '+esc(x.meaning):'')}</span><button data-act="restore" data-id="${esc(x.id)}">되살리기</button></div>`).join(''):'<p style="margin:0">비어 있어요.</p>'}</div>`);
+}
+function markBackup(){const m={...(items.get('meta')||{}),id:'meta',kind:'meta',lastBackupAt:stamp(),sinceBackup:0};put(m)}
+function bumpBackup(){if(demo)return;const m={...(items.get('meta')||{}),id:'meta',kind:'meta'};m.sinceBackup=(m.sinceBackup||0)+1;put(m)}
+async function doExport(){
+  const data=exportData(),name='baby-words-backup-'+today()+'.json';
+  const file=new File([data],name,{type:'application/json'});
+  try{
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'아기 말 기록장 백업'});markBackup();toast('백업을 보냈어요. 카톡 나에게 보내기나 파일 앱에 꼭 보관해 주세요.');return}
+  }catch(e){if(e&&e.name==='AbortError'){toast('백업을 취소했어요.');return}}
+  try{const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);markBackup();toast('백업 파일을 받았어요.')}catch(e){doCopy(true)}
+}
+async function doCopy(fallback){
+  const data=exportData();
+  try{await navigator.clipboard.writeText(data);markBackup();toast(fallback?'파일 저장이 안 돼서 JSON을 복사했어요. 메모 앱에 붙여 넣어 보관하세요.':'JSON을 복사했어요. 메모 앱이나 카톡 나에게 보내기로 보관하세요.')}
+  catch(e){const box=$('#copyBox');if(box){box.innerHTML='<p style="margin-top:10px">아래 내용을 전체 선택해서 복사해 주세요.</p><textarea class="copy" readonly></textarea>';box.querySelector('textarea').value=data;markBackup()}}
+}
+function importText(txt){
+  let o;try{o=JSON.parse(txt)}catch(e){toast('JSON 파일을 읽을 수 없어요.');return}
+  if(!o||!Array.isArray(o.babies)||!Array.isArray(o.entries)){toast('아기 말 기록장 백업 파일이 아니에요.');return}
+  let n=0;
+  [...o.babies.map(x=>({...x,kind:'baby'})),...o.entries.map(x=>({...x,kind:'entry'}))].forEach(x=>{
+    if(!x||typeof x.id!=='string'||!/^[\w.~:@+-]{1,120}$/.test(x.id))return;
+    if(x.kind==='baby'&&(!x.name||!validDate(x.birthDate)))return;
+    if(x.kind==='entry'&&(!x.said||!validDate(x.spokenAt)||!x.babyId))return;
+    const l=items.get(x.id);
+    if(!l||(x.updatedAt||'')>(l.updatedAt||'')){const it={...x};items.set(it.id,it);idbPut(it);n++}
+  });
+  cache();render();closeSheet();toast(n?n+'개를 불러왔어요.':'새로 불러올 기록이 없었어요.');
+}
+
+/* ---------- 토스트 ---------- */
+function toast(msg,undo){
+  const t=$('#toast');clearTimeout(toastTimer);
+  t.innerHTML='<span></span>'+(undo?'<button data-act="undo">되돌리기</button>':'');t.firstChild.textContent=msg;t.hidden=false;t._undo=undo||null;
+  toastTimer=setTimeout(()=>{t.hidden=true;t._undo=null},undo?6000:2600);
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click',ev=>{
+  if(ev.target.id==='sheet'){closeSheet();return}
+  const el=ev.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v;
+  const s=store();
+  if(a==='toggle'){ui.open=ui.open===id?null:id;ui.confirm=null;renderList()}
+  else if(a==='edit'){openEntry(s.get(id),el.dataset.focus)}
+  else if(a==='del'){if(ui.confirm!==id){ui.confirm=id;renderList()}else{const e={...s.get(id),deletedAt:stamp()};ui.confirm=null;ui.open=null;put(e);toast('삭제했어요.',()=>{put({...e,deletedAt:null})})}}
+  else if(a==='add'){openEntry(null)}
+  else if(a==='baby'){if(curBaby()&&curBaby().id===id){openBaby(s.get(id))}else{ui.baby=id;ui.open=null;try{localStorage.setItem(LS+'.baby',id)}catch(e){}render()}}
+  else if(a==='addBaby'){openBaby(null)}
+  else if(a==='delBaby'){if(el.classList.contains('sure')){const b={...s.get(ui.form.id),deletedAt:stamp()};closeSheet();ui.baby=null;put(b);toast('프로필을 휴지통으로 옮겼어요.',()=>{put({...b,deletedAt:null})})}else{el.classList.add('sure');el.textContent='기록도 함께 숨겨져요. 정말 삭제할까요?'}}
+  else if(a==='saveBaby'){saveBaby()}
+  else if(a==='saveEntry'){saveEntry()}
+  else if(a==='type'){ui.form.type=v;document.querySelectorAll('.seg2 button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v));hints()}
+  else if(a==='pickrx'){ui.form.reaction=ui.form.reaction===v?null:v;document.querySelectorAll('.rxpick button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===ui.form.reaction));hints()}
+  else if(a==='rx'){openRx(v)}
+  else if(a==='flt'){ui.filter=v;ui.open=null;render()}
+  else if(a==='close'){closeSheet()}
+  else if(a==='menu'){openSettings()}
+  else if(a==='install'){openInstall()}
+  else if(a==='noInstall'){try{localStorage.setItem(LS+'.noInstall','1')}catch(e){}closeSheet();render()}
+  else if(a==='export'){doExport()}
+  else if(a==='copy'){doCopy(false)}
+  else if(a==='import'){$('#fileIn').value='';$('#fileIn').click()}
+  else if(a==='restore'){const x={...s.get(id),deletedAt:null};put(x);openSettings();toast('되살렸어요.')}
+  else if(a==='undo'){const t=$('#toast');if(t._undo){t._undo();t._undo=null}t.hidden=true}
+  else if(a==='demo'){startDemo()}
+  else if(a==='exitDemo'){demo=null;ui.baby=null;ui.open=null;closeSheet();try{ui.baby=localStorage.getItem(LS+'.baby')}catch(e){}render()}
+});
+document.addEventListener('input',ev=>{
+  if(ev.target.id==='q'){ui.q=ev.target.value;renderList()}
+  else if(ui.sheet==='entry')hints();
+});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ui.sheet)closeSheet()});
+$('#fileIn').addEventListener('change',ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;f.text().then(importText,()=>toast('파일을 읽을 수 없어요.'))});
+
+function startDemo(){
+  demo=new Map();const t='2026-01-01T00:00:00.000Z';
+  demo.set('b_demo',{id:'b_demo',kind:'baby',name:'하루',birthDate:'2025-03-10',createdAt:t,updatedAt:t});
+  [['엄마','엄마','처음으로 또렷하게 불러줌','2026-02-14','word','touched'],['맘마','밥','','2026-03-02','word',null],['빠빠','바나나','바나나 보자마자 손가락질하면서','2026-05-20','word','funny'],['멍멍','강아지','','2026-06-11','word',null],['아빠','아빠','퇴근한 아빠 보자마자','2026-06-30','word','touched'],['무','물','','2026-07-18','word',null],['아니야','싫어','고개까지 저으면서','2026-08-09','word','lol'],['까까','과자','','2026-09-03','word',null],['엄마 물','엄마 물 줘','처음 두 단어를 붙여서 말함','2026-10-12','sentence','touched'],['이거 머야','이거 뭐야','하루 종일 이것만 물어봄','2026-11-05','sentence','funny'],['빠빠','바나나','또 바나나','2026-11-20','word',null],['아빠 가','아빠 회사 가','','2026-12-02','sentence',null],['띠띠','자동차','','2026-12-11','word',null],['안아 조','안아 줘','졸릴 때마다','2026-12-16','sentence','lol'],['뽀뽀','','','2026-12-17','word',null]]
+  .forEach((r,i)=>{const id='e_demo'+i;demo.set(id,{id,kind:'entry',babyId:'b_demo',said:r[0],meaning:r[1],note:r[2],spokenAt:r[3],type:r[4],reaction:r[5],createdAt:t,updatedAt:t,deletedAt:null})});
+  ui.baby='b_demo';ui.open=null;render();
+}
+
+function start(d){
+  try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(x=>{if(x&&x.id)items.set(x.id,x)})}catch(e){}
+  try{ui.baby=localStorage.getItem(LS+'.baby')}catch(e){}
+  render();connect();
+  
+}
+start({});
+}
+</script>
+</body>
+</html>
