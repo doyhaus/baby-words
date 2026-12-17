@@ -253,6 +253,9 @@ const dShort=s=>{const o=parse(s);return o.m+'/'+o.d+'('+wd(o)+')'};
 const dFull=s=>{const o=parse(s);return o.y+'.'+pad(o.m)+'.'+pad(o.d)+'('+wd(o)+')'};
 const norm=s=>String(s||'').replace(/\s+/g,'').toLowerCase();
 const store=()=>demo||items;
+/* 방문·사용 횟수만 익명으로 셈 (기록 내용·이름·생일은 보내지 않음) */
+function track(ev){try{if(demo&&ev!=='demo-open')return;const go=()=>window.goatcounter&&window.goatcounter.count&&window.goatcounter.count({path:'baby-words/'+ev,title:ev,event:true});if(window.goatcounter&&window.goatcounter.count)go();else setTimeout(go,2500)}catch(e){}}
+function trackActive(){try{const es=live('entry');if(!es.length)return;const first=es.map(e=>e.createdAt||'').filter(Boolean).sort()[0];if(!first)return;const days=(Date.now()-Date.parse(first))/864e5;const k=LS+'.act.'+today();if(localStorage.getItem(k))return;localStorage.setItem(k,'1');if(days>=30)track('active-30d');else if(days>=7)track('active-7d')}catch(e){}}
 const live=k=>[...store().values()].filter(x=>x&&x.kind===k&&!x.deletedAt);
 const babies=()=>live('baby').sort((a,b)=>(a.createdAt||'').localeCompare(b.createdAt||''));
 const curBaby=()=>{const bs=babies();return bs.find(b=>b.id===ui.baby)||bs[0]||null};
@@ -320,6 +323,7 @@ function renderNudge(es){
   el.innerHTML=html;
 }
 function openInstall(){
+  track('install-guide');
   openSheet('install','install_guide.txt',`<h2>홈 화면에 추가하기</h2><p class="who">한 번만 해두면 앱처럼 열리고, <em class="warn">브라우저가 기록을 정리해버릴 위험</em>이 줄어요.</p>
   ${inApp()?`<div class="sec"><h3>먼저 브라우저 바꾸기</h3><p>인스타그램이나 카톡에서 링크를 열었다면 오른쪽 위 ⋯ 메뉴에서 '외부 브라우저로 열기'(아이폰은 Safari, 안드로이드는 Chrome)를 눌러주세요.</p></div>`:''}
   <div class="sec"><h3>아이폰 (Safari)</h3><p>1. 아래쪽 공유 버튼(네모에 위 화살표)을 눌러요.<br>2. '홈 화면에 추가'를 눌러요.<br>3. 이제 홈 화면의 아이콘으로 열어서 써주세요.</p></div>
@@ -388,7 +392,7 @@ function saveEntry(){
   if(!validDate(d.spokenAt)||d.spokenAt<b.birthDate){$('#fDate').focus();return}
   const old=d.id?store().get(d.id):null;
   const it={...(old||{}),id:old?old.id:newId('e'),kind:'entry',babyId:old?old.babyId:b.id,type:d.type,said:d.said.trim(),meaning:d.meaning.trim(),note:d.note.trim(),spokenAt:d.spokenAt,reaction:d.reaction||null,createdAt:old?old.createdAt:stamp(),deletedAt:null};
-  closeSheet();ui.open=it.id;put(it);if(!old)bumpBackup();toast(old?'수정했어요.':'기록했어요.');
+  closeSheet();ui.open=it.id;put(it);if(!old){bumpBackup();track('entry-saved');trackActive()}toast(old?'수정했어요.':'기록했어요.');
 }
 function openBaby(b){
   ui.form={id:b?b.id:null};
@@ -405,7 +409,7 @@ function saveBaby(){
   const old=ui.form.id?store().get(ui.form.id):null;
   const it={...(old||{}),id:old?old.id:newId('b'),kind:'baby',name,birthDate:birth,createdAt:old?old.createdAt:stamp(),deletedAt:null};
   ui.baby=it.id;try{localStorage.setItem(LS+'.baby',it.id)}catch(e){}
-  closeSheet();put(it);
+  closeSheet();put(it);if(!old)track('baby-created');
 }
 function openRx(k){
   const b=curBaby();
@@ -427,7 +431,7 @@ const SAFE_LIST=`<li><b>사파리나 크롬으로 열기</b>인스타나 카톡 
 const ICO={safe:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/><path d="M12 15.5s-3-1.8-3-3.8a1.7 1.7 0 013-1.1 1.7 1.7 0 013 1.1c0 2-3 3.8-3 3.8z"/></svg>',backup:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v4a2 2 0 002 2h12a2 2 0 002-2v-4"/><path d="M12 4v11M7.5 8.5L12 4l4.5 4.5"/></svg>',theme:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 000 16z" class="fill"/></svg>'};
 const MENU=[['safe','기록 지키기'],['backup','백업'],['theme','화면 모드']];
 function setBody(view){
-  if(view==='safe')return `<p class="who">서버로는 아무것도 보내지 않아서, 기록은 이 기기에만 있어요.</p><div class="gbox flat"><ol>${SAFE_LIST}</ol></div>`;
+  if(view==='safe')return `<p class="who">아기 이름, 생일, 기록 내용은 어디에도 보내지 않아서 이 기기에만 있어요. 몇 명이 쓰는지 알기 위해 열어본 횟수와 기록한 횟수만 익명으로 세요.</p><div class="gbox flat"><ol>${SAFE_LIST}</ol></div>`;
   if(view==='theme')return `<p class="who">기본은 라이트예요. 자동을 고르면 폰 설정(라이트·다크)을 따라가요.</p><div class="seg3" role="group" aria-label="화면 모드">${[['auto','자동'],['light','라이트'],['dark','다크']].map(([k,t])=>`<button data-act="theme" data-v="${k}" aria-pressed="${getTheme()===k}">${t}</button>`).join('')}</div>`;
   const meta=store().get('meta'),last=meta&&meta.lastBackupAt;
   const where=({ok:'기록은 이 기기에 두 군데로 나눠 자동 저장돼요.'+(persisted?' 브라우저가 임의로 지우지 않도록 보호도 켜져 있어요.':''),loading:'저장 공간을 여는 중이에요.',weak:'저장 공간 하나가 막혀 있어요. 백업을 자주 받아주세요.',fail:'이 브라우저에서는 저장이 안 돼요. 사파리나 크롬으로 열어주세요.'}[sync]||'')+' 폰을 바꾸거나 잃어버리면 백업 파일로만 되살릴 수 있어요.';
@@ -448,6 +452,7 @@ function switchSet(view){
 function markBackup(){const m={...(items.get('meta')||{}),id:'meta',kind:'meta',lastBackupAt:stamp(),sinceBackup:0};put(m)}
 function bumpBackup(){if(demo)return;const m={...(items.get('meta')||{}),id:'meta',kind:'meta'};m.sinceBackup=(m.sinceBackup||0)+1;put(m)}
 async function doExport(){
+  track('backup-export');
   const data=exportData(),name='baby-words-backup-'+today()+'.json';
   const file=new File([data],name,{type:'application/json'});
   try{
@@ -471,7 +476,7 @@ function importText(txt){
     const l=items.get(x.id);
     if(!l||(x.updatedAt||'')>(l.updatedAt||'')){const it={...x};items.set(it.id,it);idbPut(it);n++}
   });
-  cache();render();closeSheet();toast(n?n+'개를 불러왔어요.':'새로 불러올 기록이 없었어요.');
+  cache();render();closeSheet();if(n)track('backup-import');toast(n?n+'개를 불러왔어요.':'새로 불러올 기록이 없었어요.');
 }
 
 /* ---------- 토스트 ---------- */
@@ -522,6 +527,7 @@ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&ui.sheet)closeShe
 $('#fileIn').addEventListener('change',ev=>{const f=ev.target.files&&ev.target.files[0];if(!f)return;f.text().then(importText,()=>toast('파일을 읽을 수 없어요.'))});
 
 function startDemo(){
+  demo=null;track('demo-open');
   demo=new Map();const t='2026-01-01T00:00:00.000Z';
   demo.set('b_demo',{id:'b_demo',kind:'baby',name:'하루',birthDate:'2025-03-10',createdAt:t,updatedAt:t});
   [['엄마','엄마','처음으로 또렷하게 불러줌','2026-02-14','word','touched'],['맘마','밥','','2026-03-02','word',null],['빠빠','바나나','바나나 보자마자 손가락질하면서','2026-05-20','word','funny'],['멍멍','강아지','','2026-06-11','word',null],['아빠','아빠','퇴근한 아빠 보자마자','2026-06-30','word','touched'],['무','물','','2026-07-18','word',null],['아니야','싫어','고개까지 저으면서','2026-08-09','word','lol'],['까까','과자','','2026-09-03','word',null],['엄마 물','엄마 물 줘','처음 두 단어를 붙여서 말함','2026-10-12','sentence','touched'],['이거 머야','이거 뭐야','하루 종일 이것만 물어봄','2026-11-05','sentence','funny'],['빠빠','바나나','또 바나나','2026-11-20','word',null],['아빠 가','아빠 회사 가','','2026-12-02','sentence',null],['띠띠','자동차','','2026-12-11','word',null],['안아 조','안아 줘','졸릴 때마다','2026-12-16','sentence','lol'],['뽀뽀','','','2026-12-17','word',null]]
@@ -530,6 +536,7 @@ function startDemo(){
 }
 
 function start(d){
+  track(inApp()?'open-inapp':standalone()?'open-homescreen':'open-browser');
   try{JSON.parse(localStorage.getItem(LS)||'[]').forEach(x=>{if(x&&x.id)items.set(x.id,x)})}catch(e){}
   try{ui.baby=localStorage.getItem(LS+'.baby')}catch(e){}
   render();connect();
@@ -538,5 +545,6 @@ function start(d){
 start({});
 }
 </script>
+<script data-goatcounter="https://doyhaus.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
