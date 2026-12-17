@@ -192,6 +192,8 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--win)}
 .seg3 button{min-height:44px;border-radius:999px;font-family:Jua,sans-serif;font-size:16px;color:var(--sub)}
 .seg3 button[aria-pressed=true]{background:var(--hot);color:var(--onHot);box-shadow:inset 0 0 0 2px var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.row2 .btn{margin:0;padding:10px 14px;white-space:nowrap;font-size:16px}
 .sec .btn{margin:4px 4px 0 0}
 .trash{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px dotted var(--lav);font-size:15px}
 .trash span{flex:1}
@@ -415,7 +417,7 @@ function openSettings(){
   const where=({ok:'기록은 이 기기에 두 군데로 나눠 자동 저장돼요.'+(persisted?' 브라우저가 임의로 지우지 않도록 보호도 켜져 있어요.':''),loading:'저장 공간을 여는 중이에요.',weak:'저장 공간 하나가 막혀 있어요. 백업을 자주 받아주세요.',fail:'이 브라우저에서는 저장이 안 돼요. 사파리나 크롬으로 열어주세요.'}[sync]||'')+' 서버로는 아무것도 보내지 않아서, 폰을 바꾸거나 잃어버리면 백업 파일로만 되살릴 수 있어요.';
   openSheet('settings','settings.exe',`<h2>백업과 설정</h2><p class="who">${demo?'예시 모드에서는 백업할 수 없어요.':esc(where)}</p>
   <div class="sec"><h3>화면 모드</h3><p>자동은 폰 설정(라이트·다크)을 따라가요.</p><div class="seg3" role="group" aria-label="화면 모드">${[['auto','자동'],['light','라이트'],['dark','다크']].map(([k,t])=>`<button data-act="theme" data-v="${k}" aria-pressed="${getTheme()===k}">${t}</button>`).join('')}</div></div>
-  ${demo?'':`<div class="sec"><h3>백업 보내기</h3><p>모든 기록을 JSON 파일 하나로 만들어요. 카톡 나에게 보내기나 파일 앱, 구글 드라이브에 보관하세요. ${last?'마지막 백업: '+esc(dFull(last.slice(0,10))):'아직 백업한 적이 없어요.'}</p><button class="btn" data-act="export">백업 파일 보내기</button><div id="copyBox"></div></div>
+  ${demo?'':`<div class="sec"><h3>백업 보내기</h3><p>모든 기록을 JSON 파일 하나로 만들어요. 카톡 나에게 보내기나 파일 앱, 구글 드라이브에 보관하세요. ${last?'마지막 백업: '+esc(dFull(last.slice(0,10))):'아직 백업한 적이 없어요.'}</p><div class="row2"><button class="btn" data-act="export">파일로 보내기</button><button class="btn" data-act="copy">JSON 복사</button></div><div id="copyBox"></div></div>
   <div class="sec"><h3>백업 불러오기</h3><p>백업 파일의 기록을 지금 기록과 합쳐요. 같은 기록은 더 최근에 고친 쪽이 남고, 지워지는 건 없어요.</p><button class="btn" data-act="import">JSON 파일 고르기</button></div>`}
   <div class="sec"><h3>휴지통</h3><p>지운 기록은 여기서 되살릴 수 있어요.</p>${del.length?del.map(x=>`<div class="trash"><span>${x.kind==='baby'?'아기 프로필 · '+esc(x.name):esc(x.said)+(x.meaning?' → '+esc(x.meaning):'')}</span><button data-act="restore" data-id="${esc(x.id)}">되살리기</button></div>`).join(''):'<p style="margin:0">비어 있어요.</p>'}</div>`);
 }
