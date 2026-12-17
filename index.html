@@ -35,7 +35,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <body>
 
 <style>
-.marq{background:var(--pink);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap;font-size:13px;padding:6px 0}
+.marq{display:block;color:var(--ink);text-decoration:none;background:var(--pink);border-bottom:2px solid var(--ink);overflow:hidden;white-space:nowrap;font-size:13px;padding:6px 0}
 .marq span{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 .checker{height:12px;background:conic-gradient(var(--ink) 25%,var(--win) 0 50%,var(--ink) 0 75%,var(--win) 0) 0 0/12px 12px;border-bottom:2px solid var(--ink)}
@@ -43,6 +43,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .demo button{text-decoration:underline;font-size:14px;margin-left:6px;min-height:32px}
 .top{display:flex;align-items:center;gap:10px;padding-top:16px}
 .logo{flex:1;font-family:"DM Serif Display",serif;font-style:italic;font-size:30px;line-height:1;color:var(--hot);-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--blue)}
+.logo small a{color:var(--hot);text-decoration:none;border-bottom:1.5px solid currentColor;padding:2px 0;white-space:nowrap;display:table;margin-top:4px}
 .logo small{display:block;font-family:Jua,sans-serif;font-style:normal;font-size:13px;color:var(--sub);-webkit-text-stroke:0;text-shadow:none;margin-top:4px}
 .pill{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--win);border:2px solid var(--ink);white-space:nowrap}
 .pill.ok::before{content:"♥ ";color:var(--hot)}
@@ -82,11 +83,11 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .gbox li b{font-family:Jua,sans-serif;font-weight:400;font-size:16px;display:block}
 .btn.primary{background:var(--hot);color:var(--onHot);font-family:Jua,sans-serif;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
 </style>
-<div class="marq px" aria-hidden="true"><span>✦ new word alert ✦ 오늘 아기가 한 말을 남겨요 ✦ 처음 한 말은 한 번만 세요 ✦ 가끔 백업해두면 안심 ✦ baby words diary ✦</span></div>
+<a class="marq px" href="https://www.instagram.com/doy.mom/" target="_blank" rel="noopener" aria-label="만든 사람 인스타그램 @doy.mom 열기"><span>✦ new word alert ✦ 오늘 아기가 한 말을 남겨요 ✦ 처음 한 말은 한 번만 세요 ✦ 가끔 백업해두면 안심 ✦ baby words diary ✦ 만든 사람 @doy.mom 팔로우하기 ✦</span></a>
 <div id="demoBar" class="demo" hidden>예시 데이터로 둘러보는 중이에요. 여기서 쓴 건 저장되지 않아요.<button data-act="exitDemo">예시 끝내기</button></div>
 <header class="wrap">
   <div class="top">
-    <div class="logo">baby words<small>아기 말 기록장</small></div>
+    <div class="logo">baby words<small>아기 말 기록장<a href="https://www.instagram.com/doy.mom/" target="_blank" rel="noopener">by @doy.mom</a></small></div>
     <span id="sync" class="pill">불러오는 중</span>
     <button class="icon" data-act="menu" aria-label="백업과 설정">⋯</button>
   </div>
