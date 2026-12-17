@@ -40,7 +40,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .marq span{display:inline-block;padding-left:100%;animation:mq 28s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 .checker{height:12px;background:conic-gradient(var(--ink) 25%,var(--win) 0 50%,var(--ink) 0 75%,var(--win) 0) 0 0/12px 12px;border-bottom:2px solid var(--ink)}
-.demo{background:var(--butter);text-align:center;font-size:14px;padding:8px 12px;border-bottom:2px solid var(--ink)}
+.demo{background:var(--butter);text-align:center;font-size:14px;padding:8px 12px;white-space:nowrap;border-bottom:2px solid var(--ink)}
 .demo button{text-decoration:underline;font-size:14px;margin-left:6px;min-height:32px}
 .top{display:flex;align-items:flex-start;gap:10px;padding-top:16px}
 .logo{flex:1;font-family:"DM Serif Display",serif;font-style:italic;font-size:30px;line-height:1;color:var(--hot);-webkit-text-stroke:1px var(--ink);text-shadow:2px 2px 0 var(--blue)}
@@ -87,7 +87,7 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .btn.primary{background:var(--hot);color:var(--onHot);font-family:Jua,sans-serif;font-size:17px;box-shadow:2px 2px 0 var(--ink)}
 </style>
 <a class="marq px" href="https://www.instagram.com/doy.mom/" target="_blank" rel="noopener" aria-label="만든 사람 인스타그램 @doy.mom 열기"><span>✦ new word alert ✦ 오늘 아기가 한 말을 남겨요 ✦ 처음 한 말은 한 번만 세요 ✦ 가끔 백업해두면 안심 ✦ baby words diary ✦ 만든 사람 @doy.mom 팔로우하기 ✦</span></a>
-<div id="demoBar" class="demo" hidden>예시 데이터로 둘러보는 중이에요. 여기서 쓴 건 저장되지 않아요.<button data-act="exitDemo">예시 끝내기</button></div>
+<div id="demoBar" class="demo" hidden>예시 데이터예요 · 저장되지 않아요<button data-act="exitDemo">예시 끝내기</button></div>
 <header class="wrap">
   <div class="top">
     <div class="logo">baby words<small>아기 말 기록장<span class="dot2" aria-hidden="true">·</span><a href="https://www.instagram.com/doy.mom/" target="_blank" rel="noopener">by @doy.mom</a></small></div>
@@ -161,10 +161,10 @@ button{cursor:pointer;border:0;background:none;padding:0}
 <button id="fab" class="fab" data-act="add" aria-label="말 기록하기">+</button>
 
 <style>
-.sheet{position:fixed;inset:0;height:100vh;height:100dvh;background:rgba(43,35,64,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px 0}
-.panel{width:100%;max-width:620px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top));display:flex;flex-direction:column;border-radius:10px 10px 0 0;border-bottom:0;box-shadow:4px 0 0 var(--lav)}
+.sheet{position:fixed;inset:0;height:100vh;height:100dvh;background:rgba(43,35,64,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center;padding:12px 12px calc(12px + env(safe-area-inset-bottom))}
+.panel{width:100%;max-width:620px;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));display:flex;flex-direction:column;border-radius:10px}
 .panel .bar .x{width:32px;height:32px;border:2px solid var(--ink);border-radius:4px;background:var(--win);font-size:18px;line-height:1}
-.pbody{overflow-y:auto;padding:18px 18px calc(22px + env(safe-area-inset-bottom))}
+.pbody{overflow-y:auto;padding:18px 18px 22px}
 .pbody h2{font-size:26px;margin:0 0 2px}
 .pbody .who{color:var(--sub);margin:0 0 14px;font-size:14px}
 .seg2{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:999px;padding:3px;margin-bottom:14px;background:var(--blue2)}
@@ -192,19 +192,22 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .seg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--ink);border-radius:999px;padding:3px;background:var(--win)}
 .seg3 button{min-height:44px;border-radius:999px;font-family:Jua,sans-serif;font-size:16px;color:var(--sub)}
 .seg3 button[aria-pressed=true]{background:var(--hot);color:var(--onHot);box-shadow:inset 0 0 0 2px var(--ink)}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:4px}
+.row2 .btn{margin:0;padding:10px 14px;white-space:nowrap;font-size:16px}
 .sec .btn{margin:4px 4px 0 0}
 .trash{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:2px dotted var(--lav);font-size:15px}
 .trash span{flex:1}
 .trash button{min-height:40px;padding:6px 14px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:14px}
 textarea.copy{width:100%;height:120px;font-size:13px;border-radius:8px;border:2px solid var(--ink);background:var(--win);padding:10px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
-.card{border:2px solid var(--ink);border-radius:18px;padding:16px;background:var(--pink2);box-shadow:3px 3px 0 var(--lav)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;padding:0 4px 4px 0}
+.card{border:2px solid var(--ink);border-radius:18px;padding:14px 14px 16px;background:var(--pink2);box-shadow:3px 3px 0 var(--lav)}
 .card:nth-child(3n+2){background:var(--blue2)}.card:nth-child(3n){background:var(--win)}
-.card .big{font-family:Jua,sans-serif;font-size:24px;line-height:1.2;display:block}
+.card .big{font-family:Jua,sans-serif;font-size:21px;line-height:1.2;display:block}
 .card .m{color:var(--sub);font-size:14px;display:block;margin-top:4px}
 .card .n{font-size:14px;margin-top:8px;display:block}
-.card .a{display:inline-block;font-size:13px;margin-top:10px;padding:1px 10px;border-radius:999px;background:var(--win);border:1.5px solid var(--ink)}
-.rtabs{display:flex;gap:6px;margin:8px 0 14px}
+.card .d{display:inline-block;font-size:13px;color:var(--sub);margin-left:8px;white-space:nowrap}
+.card .a{display:inline-block;white-space:nowrap;font-size:13px;margin-top:10px;padding:1px 10px;border-radius:999px;background:var(--win);border:1.5px solid var(--ink)}
+.rtabs{display:flex;gap:6px;margin:8px -18px 14px;padding:8px 18px 10px;position:sticky;top:-18px;z-index:2;background:var(--win)}
 .rtabs button{flex:1;min-height:44px;border-radius:999px;background:var(--win);border:2px solid var(--ink);font-size:15px}
 .rtabs button[aria-pressed=true]{background:var(--pink);box-shadow:2px 2px 0 var(--ink)}
 .toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:var(--ink);color:var(--win);border-radius:999px;padding:10px 12px 10px 18px;display:flex;gap:10px;align-items:center;z-index:20;font-size:15px;max-width:calc(100vw - 32px)}
@@ -397,7 +400,7 @@ function openRx(k){
   const es=entriesOf(b).filter(e=>e.reaction===k).sort((x,y)=>byTime(y,x));
   openSheet('rx','favorites.exe',`<h2>${RX[k].e} ${RX[k].t} 모아보기</h2><p class="who">${esc(b.name)}의 말 ${es.length}개</p>
   <div class="rtabs">${Object.entries(RX).map(([kk,v])=>`<button data-act="rx" data-v="${kk}" aria-pressed="${kk===k}">${v.e} ${v.t}</button>`).join('')}</div>
-  ${es.length?`<div class="cards">${es.map(e=>`<div class="card"><span class="big">${esc(e.said)}</span>${e.meaning?`<span class="m">→ ${esc(e.meaning)}</span>`:''}${e.note?`<span class="n">${esc(e.note)}</span>`:''}<span class="a">${esc(ageLabel(months(b.birthDate,e.spokenAt)))} · ${esc(dShort(e.spokenAt))}</span></div>`).join('')}</div>`:`<p class="nolist">아직 ${RX[k].t} 리액션을 단 말이 없어요.</p>`}`);
+  ${es.length?`<div class="cards">${es.map(e=>`<div class="card"><span class="big">${esc(e.said)}</span>${e.meaning?`<span class="m">→ ${esc(e.meaning)}</span>`:''}${e.note?`<span class="n">${esc(e.note)}</span>`:''}<span class="a">${esc(ageLabel(months(b.birthDate,e.spokenAt)))}</span><span class="d">${esc(dShort(e.spokenAt))}</span></div>`).join('')}</div>`:`<p class="nolist">아직 ${RX[k].t} 리액션을 단 말이 없어요.</p>`}`);
 }
 function exportData(){
   const arr=[...items.values()].filter(x=>x.kind!=='meta');
@@ -414,7 +417,7 @@ function openSettings(){
   const where=({ok:'기록은 이 기기에 두 군데로 나눠 자동 저장돼요.'+(persisted?' 브라우저가 임의로 지우지 않도록 보호도 켜져 있어요.':''),loading:'저장 공간을 여는 중이에요.',weak:'저장 공간 하나가 막혀 있어요. 백업을 자주 받아주세요.',fail:'이 브라우저에서는 저장이 안 돼요. 사파리나 크롬으로 열어주세요.'}[sync]||'')+' 서버로는 아무것도 보내지 않아서, 폰을 바꾸거나 잃어버리면 백업 파일로만 되살릴 수 있어요.';
   openSheet('settings','settings.exe',`<h2>백업과 설정</h2><p class="who">${demo?'예시 모드에서는 백업할 수 없어요.':esc(where)}</p>
   <div class="sec"><h3>화면 모드</h3><p>자동은 폰 설정(라이트·다크)을 따라가요.</p><div class="seg3" role="group" aria-label="화면 모드">${[['auto','자동'],['light','라이트'],['dark','다크']].map(([k,t])=>`<button data-act="theme" data-v="${k}" aria-pressed="${getTheme()===k}">${t}</button>`).join('')}</div></div>
-  ${demo?'':`<div class="sec"><h3>백업 보내기</h3><p>모든 기록을 JSON 파일 하나로 만들어요. 카톡 나에게 보내기나 파일 앱, 구글 드라이브에 보관하세요. ${last?'마지막 백업: '+esc(dFull(last.slice(0,10))):'아직 백업한 적이 없어요.'}</p><button class="btn" data-act="export">백업 파일 보내기</button><button class="btn" data-act="copy">JSON 복사하기</button><div id="copyBox"></div></div>
+  ${demo?'':`<div class="sec"><h3>백업 보내기</h3><p>모든 기록을 JSON 파일 하나로 만들어요. 카톡 나에게 보내기나 파일 앱, 구글 드라이브에 보관하세요. ${last?'마지막 백업: '+esc(dFull(last.slice(0,10))):'아직 백업한 적이 없어요.'}</p><div class="row2"><button class="btn" data-act="export">파일로 보내기</button><button class="btn" data-act="copy">JSON 복사</button></div><div id="copyBox"></div></div>
   <div class="sec"><h3>백업 불러오기</h3><p>백업 파일의 기록을 지금 기록과 합쳐요. 같은 기록은 더 최근에 고친 쪽이 남고, 지워지는 건 없어요.</p><button class="btn" data-act="import">JSON 파일 고르기</button></div>`}
   <div class="sec"><h3>휴지통</h3><p>지운 기록은 여기서 되살릴 수 있어요.</p>${del.length?del.map(x=>`<div class="trash"><span>${x.kind==='baby'?'아기 프로필 · '+esc(x.name):esc(x.said)+(x.meaning?' → '+esc(x.meaning):'')}</span><button data-act="restore" data-id="${esc(x.id)}">되살리기</button></div>`).join(''):'<p style="margin:0">비어 있어요.</p>'}</div>`);
 }
